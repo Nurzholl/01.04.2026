@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>JavaScript Symbol</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Fira Code', 'Cascadia Code', monospace;
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+            color: #e3e6f0;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(18, 25, 45, 0.65);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            padding: 2rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(72, 187, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            background: linear-gradient(135deg, #b3f0ff, #7c9eff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+            display: inline-block;
+            border-left: 5px solid #3b82f6;
+            padding-left: 1.2rem;
+        }
+
+        .sub {
+            color: #8e9bbe;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #1e2a44;
+            padding-bottom: 0.75rem;
+            font-size: 1.05rem;
+        }
+
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .theory {
+            flex: 2;
+            min-width: 280px;
+        }
+
+        .playground {
+            flex: 1.5;
+            min-width: 300px;
+            background: #0f1629;
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            border: 1px solid #2d3a5e;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 1rem;
+            align-self: start;
+        }
+
+        .card {
+            background: rgba(12, 18, 34, 0.7);
+            border-radius: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 1.4rem 1.8rem;
+            border: 1px solid #253353;
+            transition: all 0.2s;
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            margin-bottom: 0.75rem;
+            color: #bbd9ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2::before {
+            content: "✨";
+            font-size: 1.3rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin: 1.2rem 0 0.6rem 0;
+            color: #9bb6e6;
+        }
+
+        pre {
+            background: #030617;
+            padding: 1rem;
+            border-radius: 1rem;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            font-family: 'Fira Code', monospace;
+            border-left: 3px solid #3b82f6;
+            margin: 1rem 0;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.5);
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            background: #1a1f33;
+            padding: 0.2rem 0.4rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .task-badge {
+            background: #1e2a5e;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #b9d0ff;
+            display: inline-block;
+            margin-right: 0.8rem;
+        }
+
+        .example-run {
+            background: #0b1120;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            border: 1px solid #2a3655;
+        }
+
+        button {
+            background: #2d3e6e;
+            border: none;
+            color: white;
+            font-family: monospace;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        button:hover {
+            background: #3e5a8f;
+            transform: scale(0.97);
+        }
+
+        .console-output {
+            background: #01000f;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            font-family: monospace;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+            border: 1px solid #2e3b55;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .console-line {
+            border-bottom: 1px dashed #222b44;
+            padding: 0.3rem 0;
+            color: #b0e0ff;
+        }
+
+        hr {
+            border-color: #253458;
+            margin: 1rem 0;
+        }
+
+        .tag {
+            color: #ffb86c;
+        }
+
+        .string {
+            color: #a5f0b3;
+        }
+
+        @media (max-width: 860px) {
+            .container {
+                padding: 1rem;
+            }
+            .playground {
+                position: static;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="grid">
+        <div class="theory">
+            <div class="card">
+
+                <pre><code>let sym1 = Symbol();
+let sym2 = Symbol();
+console.log(sym1 === sym2); // false
+
+let gold = Symbol('gold');
+let silver = Symbol('silver');
+console.log(gold, silver);  // Symbol(gold) Symbol(silver)</code></pre>
+                <div class="task-badge">✓ №1 jsSpSyInr</div>
+                <button class="run-code" data-code="let a = Symbol(); let b = Symbol(); let c = Symbol(); console.log('Создано символов:', a, b, c); console.log('a === b ?', a === b);">Выполнить: создать символы</button>
+            </div>
+
+            <div class="card">
+                <pre><code>let userSym = Symbol('userID');
+let cartSym = Symbol('shoppingCart');
+console.log(userSym.description); // userID</code></pre>
+                <div class="task-badge">№1 jsSpSyDs</div>
+                <button class="run-code" data-code="let symA = Symbol('первый'); let symB = Symbol('второй'); let symC = Symbol('третий'); console.log(symA, symB, symC); console.log('Описание symA:', symA.description);">Выполнить: символы с описанием</button>
+            </div>
+
+            <div class="card">
+                <pre><code>let obj = { name: 'Alex', age: 28 };
+let secret = Symbol('secret');
+obj[secret] = 'скрытые данные';
+console.log(obj);        // { name, age, Symbol(secret) }</code></pre>
+                <div class="task-badge">№1 jsSpSyOK + №2 jsSpSyOK</div>
+                <button class="run-code" data-code="let profile = { login: 'morpheus', rank: 99 }; let accessKey = Symbol('access'); profile[accessKey] = 'ultimate-token'; console.log('Объект:', profile); console.log('Значение по символу:', profile[accessKey]);">Выполнить: объект + символьный ключ</button>
+            </div>
+
+            <div class="card">
+            
+                
+                <pre><code>let data = { x: 10, y: 20 };
+let uid = Symbol('uid');
+data[uid] = 999;
+for(let k in data) console.log(k); // x, y</code></pre>
+                <div class="task-badge">№1 jsSpSyOL</div>
+                <button class="run-code" data-code="let book = { title: 'JavaScript', pages: 450 }; let meta = Symbol('meta'); book[meta] = 'internal'; let keys = []; for(let p in book) keys.push(p); console.log('Перебираемые ключи:', keys); console.log('Символ доступен явно:', book[meta]);">Проверить перебор</button>
+            </div>
+
+            <div class="card">
+                <pre><code>let timerObj = { val: 100 };
+let showTime = Symbol('showTime');
+timerObj[showTime] = function() {
+    console.log(new Date().toLocaleTimeString());
+};
+timerObj[showTime]();</code></pre>
+                <div class="task-badge">№1 jsSpSyOF</div>
+                <button class="run-code" data-code="let objWithTime = {}; let timeFn = Symbol('currentTime'); objWithTime[timeFn] = function() { console.log('🕒 Время:', new Date().toLocaleTimeString()); }; objWithTime[timeFn]();">Вывести текущее время</button>
+            </div>
+
+            <div class="card">
+                <pre><code>let arr = [1,2,3];
+let sumSym = Symbol('sum');
+arr[sumSym] = function() {
+    return this.reduce((acc, val) => acc + val, 0);
+};
+console.log(arr[sumSym]()); // 6
+arr.push(4,5);
+console.log(arr[sumSym]()); // 15</code></pre>
+                <div class="task-badge">№1-3 jsSpSyOFO</div>
+                <button class="run-code" data-code="let numbers = [1,2,3]; let sumMethod = Symbol('arraySum'); numbers[sumMethod] = function() { let total = 0; for(let i=0; i<this.length; i++) total += this[i]; return total; }; console.log('Сумма до push:', numbers[sumMethod]()); numbers.push(10,20); console.log('Сумма после push(10,20):', numbers[sumMethod]());">Сумма массива + push</button>
+            </div>
+
+            <div class="card">
+                <pre><code>let globalA = Symbol.for('app');
+let globalB = Symbol.for('app');
+console.log(globalA === globalB); // true</code></pre>
+                <div class="task-badge">№1 jsSpSyGb</div>
+                <button class="run-code" data-code="let objX = { a:5, b:15 }; let objY = { c:7, d:13 }; let sumGlob = Symbol.for('sum'); objX[sumGlob] = function() { let s=0; for(let k in this) s+=this[k]; return s; }; objY[sumGlob] = objX[sumGlob]; console.log('Сумма objX:', objX[sumGlob]()); console.log('Сумма objY:', objY[sumGlob]()); console.log('Один и тот же символ?', objX[sumGlob] === objY[sumGlob]);">Глобальный sum для двух объектов</button>
+            </div>
+
+            <div class="card">
+                <pre><code>let glob = Symbol.for('db_connection');
+console.log(Symbol.keyFor(glob)); // db_connection</code></pre>
+                <div class="task-badge">№1 jsSpSyGN</div>
+                <button class="run-code" data-code="let sym1 = Symbol.for('test1'); let sym2 = Symbol.for('test2'); console.log('Имя sym1:', Symbol.keyFor(sym1)); console.log('Имя sym2:', Symbol.keyFor(sym2));">Получить имена символов</button>
+            </div>
+
+            <div class="card">
+                <pre><code>let arr = [1,2,3];
+console.log(arr[Symbol.iterator]); // function values()</code></pre>
+                <div class="task-badge">№1-2 jsSpSyWK</div>
+                <button class="run-code" data-code="let mapExample = new Map([['key','value']]); let setExample = new Set([10,20,30]); console.log('Map имеет Symbol.iterator?', typeof mapExample[Symbol.iterator]); console.log('Set имеет Symbol.iterator?', typeof setExample[Symbol.iterator]); console.log('Map итератор функция:', mapExample[Symbol.iterator]); console.log('Set итератор функция:', setExample[Symbol.iterator]);">Проверить Map и Set</button>
+            </div>
+        </div>
+
+        <div class="playground">
+            <h3 style="margin-top:0; display: flex; gap: 8px;"> JavaScript REPL <span style="font-size:0.7rem; background:#2a3a60; padding:2px 8px; border-radius:20px;">песочница</span></h3>
+            <p style="font-size:0.8rem; color:#9cb2e0;">Пиши код, используй символы, вызывай функции — результат появится ниже.</p>
+            <textarea id="liveCode" rows="6" style="width:100%; background:#030617; border:1px solid #3a4870; color:#eef5ff; font-family:'Fira Code', monospace; border-radius:1rem; padding:0.8rem; font-size:0.8rem;">// Попробуй создать символ и добавить в объект!
+let id = Symbol("uniqueID");
+let user = { name: "Alice" };
+user[id] = 12345;
+console.log(user);
+console.log("Символ-ключ:", user[id]);</textarea>
+            <div style="display: flex; gap: 12px; margin: 12px 0;">
+                <button id="execCode" style="background:#2b4f6e;">▶ Запустить код</button>
+                <button id="clearConsole" style="background:#2d2f42;">🗑 Очистить вывод</button>
+            </div>
+            <div id="consoleOutput" class="console-output">
+            </div>
+            <hr>
+            <div style="font-size:0.75rem; text-align:center; color:#6c7ea0;">
+              
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const outputDiv = document.getElementById('consoleOutput');
+    
+    function addConsoleMessage(message, isError = false) {
+        const line = document.createElement('div');
+        line.className = 'console-line';
+        line.style.color = isError ? '#ff9e8f' : '#b9e0ff';
+        line.style.fontFamily = 'monospace';
+        line.style.whiteSpace = 'pre-wrap';
+        let text = typeof message === 'string' ? message : 
+            (message?.toString ? message.toString() : JSON.stringify(message, null, 2));
+        if (typeof message === 'object' && message !== null && !(message instanceof Date)) {
+            try {
+                text = JSON.stringify(message, (key, value) => {
+                    if (typeof value === 'symbol') return value.toString();
+                    return value;
+                }, 2);
+            } catch(e) { text = String(message); }
+        }
+        line.textContent = typeof message === 'symbol' ? message.toString() : text;
+        outputDiv.appendChild(line);
+        line.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    
+    function clearConsole() {
+        outputDiv.innerHTML = '';
+        addConsoleMessage(' Консоль очищена. Можно выполнять новый код.');
+    }
+    
+    const originalLog = console.log;
+    const originalError = console.error;
+    console.log = function(...args) {
+        originalLog.apply(console, args);
+        args.forEach(arg => addConsoleMessage(arg));
+    };
+    console.error = function(...args) {
+        originalError.apply(console, args);
+        args.forEach(arg => addConsoleMessage(arg, true));
+    };
+    
+    function safeEval(code) {
+        try {
+            const evalResult = eval(code);
+            if (evalResult !== undefined) {
+                if (typeof evalResult === 'symbol') addConsoleMessage(evalResult);
+                else if (evalResult !== undefined && evalResult !== null) addConsoleMessage(evalResult);
+            }
+        } catch (err) {
+            console.error(` Ошибка: ${err.message}`);
+        }
+    }
+    
+    document.getElementById('execCode').addEventListener('click', () => {
+        const code = document.getElementById('liveCode').value;
+        if (code.trim()) {
+            safeEval(code);
+        } else {
+            addConsoleMessage(' Введите JavaScript код для выполнения');
+        }
+    });
+    
+    document.getElementById('clearConsole').addEventListener('click', () => {
+        clearConsole();
+    });
+    
+    const runButtons = document.querySelectorAll('.run-code');
+    runButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const codeAttr = btn.getAttribute('data-code');
+            if (codeAttr) {
+                document.getElementById('liveCode').value = codeAttr;
+                safeEval(codeAttr);
+            }
+        });
+    });
+    
+    window.addEventListener('load', () => {
+        addConsoleMessage(' Готово! Интерактивная среда для Symbol.');
+        addConsoleMessage(' Попробуй: let s = Symbol("demo"); console.log(s);');
+       
+        const demoCode = `// === Глобальный символ из реестра ===
+let globalSym = Symbol.for("shared");
+let anotherGlobal = Symbol.for("shared");
+console.log("Символы равны?", globalSym === anotherGlobal);
+console.log("Ключ глобального символа:", Symbol.keyFor(globalSym));
+
+// Обычный символ всегда уникален
+let localSym = Symbol("shared");
+console.log("localSym === globalSym ?", localSym === globalSym);`;
+        safeEval(demoCode);
+    });
+    
+</script>
+</body>
+</html>
